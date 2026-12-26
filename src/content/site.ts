@@ -20,7 +20,7 @@ export const copy = {
     "systems that",
     "think."
   ],
-  "intro": "I’m Dareen, an AI engineer turning complex problems into thoughtful software. From grounded AI to connected workflows, I build with purpose.",
+  "intro": "I build Python APIs, monitor n8n workflows and design AI assistants that show where their answers come from.",
   "explore": "Explore my work",
   "meet": "A little about me",
   "scroll": "SCROLL TO EXPLORE",
@@ -37,10 +37,10 @@ export const copy = {
     "Human-centered software",
     "Mathematical thinking"
   ],
-  "workLabel": "02 / REAL AI PROJECTS",
+  "workLabel": "02 / SELECTED WORK",
   "workTitle": "From curiosity",
   "workAccent": "to code.",
-  "workIntro": "My personal AI projects, presented separately from the experimental 3D Lab. Open a project to explore its scope and any available source code.",
+  "workIntro": "Explore a failed workflow, a question about a PDF, or a clinic booking request. Four projects include source code. The lead qualification study shows the workflow step by step.",
   "filters": {
     "all": "All projects",
     "automation": "AI automation",
@@ -55,52 +55,49 @@ export const copy = {
   "aboutLabel": "03 / THE PERSON BEHIND THE WORK",
   "aboutTitle": "Analytical mind.",
   "aboutAccent": "Creative instinct.",
-  "aboutBody": "I am Dareen Esleem, a 3D design and AI engineer with a foundation in mathematics. My work connects visual thinking with the logic of intelligent systems: exploring form, shaping interactions, and building useful software.",
-  "aboutSecond": "I am currently building and expanding my interactive 3D web portfolio, exploring product visualization, mouse-responsive objects, scroll-based motion, and immersive landing-page concepts.",
+  "aboutBody": "I’m Dareen Esleem, an AI automation developer and mathematics master’s student in Gaza, Palestine. I use Python and TypeScript to build tools that help people understand what a system did and why.",
+  "aboutSecond": "In FlowMedic, I track what happens when a failed execution appears twice. In RAGSource, I check how an assistant responds when a PDF offers too little evidence. My 3D experiments explore how people interact with software.",
   "principle": "Start with the problem. Build with intention.",
   "education": "FOUNDATION",
-  "educationValue": "BSc in Mathematics · 2024",
+  "educationValue": "BSc Mathematics · 2025 · MSc in progress",
   "focus": "CURRENT FOCUS",
-  "focusValue": "3D design, interactive experiences & applied AI",
+  "focusValue": "AI automation, retrieval and Python APIs",
   "expertiseLabel": "04 / MY PRACTICE",
   "expertiseTitle": "Built on logic.",
   "expertiseAccent": "Made for people.",
   "expertise": [
     {
-      "title": "3D design & visual thinking",
-      "body": "Exploring form, composition, materials, light, and motion to shape dimensional visual experiences.",
-      "tags": [
-        "Spline",
-        "Three.js",
-        "Figma",
-        "Motion"
-      ]
-    },
-    {
-      "title": "Applied intelligence",
-      "body": "Retrieval, semantic search, and AI assistants designed around evidence and useful answers.",
+      "title": "AI applications",
+      "body": "Build document search and question answering with page references and a fallback for weak matches.",
       "tags": [
         "RAG",
         "Embeddings",
-        "LLMs",
         "Gemini"
       ]
     },
     {
-      "title": "Creative engineering",
-      "body": "Bringing visual ideas to life through interactive web experiences, typed interfaces, and practical software systems.",
+      "title": "Workflow automation",
+      "body": "Connect services through APIs and webhooks, then track failures and repeated events.",
+      "tags": [
+        "n8n",
+        "Python",
+        "FastAPI"
+      ]
+    },
+    {
+      "title": "Interactive software",
+      "body": "Design interfaces for reviewing incidents, exploring results and interacting with 3D scenes.",
       "tags": [
         "React",
         "TypeScript",
-        "Three.js",
-        "Python"
+        "Three.js"
       ]
     }
   ],
   "contactLabel": "05 / NEXT CONNECTION",
   "contactTitle": "Good things start",
   "contactAccent": "with a conversation.",
-  "contactBody": "Have an idea, an opportunity, or an interesting problem? I’d love to hear about it.",
+  "contactBody": "I’m open to remote engineering roles and freelance projects. Tell me about the workflow, the tools involved and what you want to improve.",
   "email": "Send an email",
   "copyEmail": "Copy email address",
   "copied": "Email copied",
@@ -110,22 +107,39 @@ export const copy = {
 };
 export const projects = [
   {
-    "id": "leadengine",
-    "title": "Dareen AI Lead Engine",
+    "id": "flowmedic",
+    "title": "FlowMedic AI",
     "category": "automation",
-    "href": null,
+    "href": "https://github.com/engdareenbassamesleem/flowmedic-ai",
     "stack": [
+      "Python",
+      "FastAPI",
       "n8n",
-      "AI / LLMs",
-      "APIs",
-      "Webhooks",
-      "Google Sheets / Database Integrations"
+      "Next.js",
+      "SQLite"
     ],
-    "label": "AI AUTOMATION PROJECT",
-    "status": "Personal project",
-    "description": "An AI-powered n8n system for capturing, analyzing, qualifying, and scoring incoming leads before triggering an automated business workflow.",
-    "approach": "Lead Capture → Data Processing → AI Analysis → Lead Qualification → Lead Scoring → Automated Action. AI analyzes and classifies incoming information, assigns qualification or priority details, and supports the appropriate automated action.",
-    "scope": "A personal AI automation project. There is currently no public repository or live demo URL for this project."
+    "label": "AUTOMATION / OBSERVABILITY",
+    "status": "Active portfolio build",
+    "description": "Turn failed n8n runs into incidents that an operator can investigate, even when the same execution appears twice.",
+    "approach": "A Python service reads n8n history, records incidents in SQLite and calculates workflow health. The Next.js dashboard presents the evidence and optional diagnosis suggestions.",
+    "scope": "The n8n connection is read-only. A person reviews suggested fixes and decides what to change."
+  },
+  {
+    "id": "ragsource",
+    "title": "RAGSource",
+    "category": "product",
+    "href": "https://github.com/engdareenbassamesleem/ragsource",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "FastEmbed",
+      "Gemini"
+    ],
+    "label": "DOCUMENT SEARCH",
+    "status": "Working prototype",
+    "description": "Ask a question about a PDF and check the answer against cited pages and excerpts.",
+    "approach": "The pipeline keeps page numbers with text chunks, ranks them by similarity and sends qualifying passages to the model with source labels.",
+    "scope": "If no passage meets the threshold, the service skips generation. Readers can check claims against the cited excerpts."
   },
   {
     "id": "dentivo",
@@ -140,26 +154,43 @@ export const projects = [
     ],
     "label": "PRODUCT / AI ASSISTANT",
     "status": "Application prototype",
-    "description": "A more connected clinic experience. An AI-assisted workflow prototype for patient questions and booking requests.",
+    "description": "Explore how a dental practice could collect appointment requests and answer common questions in a single interface.",
     "approach": "A React interface backed by Firebase services, with a Gemini-powered assistant for patient questions and structured booking-request collection.",
-    "scope": "An application prototype for clinic workflows, not a deployed clinical service. The assistant is not a medical diagnosis tool."
+    "scope": "A prototype for synthetic data. Staff would still need to confirm availability and approve bookings."
   },
   {
-    "id": "flowmedic",
-    "title": "FlowMedic AI",
-    "category": "automation",
-    "href": "https://github.com/engdareenbassamesleem/flowmedic-ai",
+    "id": "sourcedesk",
+    "title": "SourceDesk",
+    "category": "product",
+    "href": "https://github.com/engdareenbassamesleem/AI-Chatbot-WebApp",
     "stack": [
       "Python",
-      "FastAPI",
-      "Next.js",
-      "Docker"
+      "BM25",
+      "JavaScript"
     ],
-    "label": "AUTOMATION / OBSERVABILITY",
-    "status": "Active portfolio build",
-    "description": "A clearer picture of automated workflows. Monitoring and AI-assisted incident diagnosis for n8n.",
-    "approach": "Read-only workflow monitoring with durable persistence, deterministic health metrics, an incident pipeline, and a typed dashboard.",
-    "scope": "An active portfolio project exploring workflow observability and safe AI-assisted diagnosis. See the repository for implementation status and limitations."
+    "label": "FAQ RETRIEVAL",
+    "status": "Local demo",
+    "description": "Find an existing FAQ answer and see which words matched the source.",
+    "approach": "A lexical ranker scores FAQ entries and returns the original answer with its source label. The interface also handles questions with no match.",
+    "scope": "The search relies on shared vocabulary. A paraphrase with different terms can miss a relevant entry."
+  },
+  {
+    "id": "leadengine",
+    "title": "Dareen AI Lead Engine",
+    "category": "automation",
+    "href": null,
+    "stack": [
+      "n8n",
+      "AI / LLMs",
+      "APIs",
+      "Webhooks",
+      "Google Sheets / Database Integrations"
+    ],
+    "label": "AI AUTOMATION PROJECT",
+    "status": "Workflow study",
+    "description": "An AI-powered n8n system for capturing, analyzing, qualifying, and scoring incoming leads before triggering an automated business workflow.",
+    "approach": "Lead Capture → Data Processing → AI Analysis → Lead Qualification → Lead Scoring → Automated Action. AI analyzes and classifies incoming information, assigns qualification or priority details, and supports the appropriate automated action.",
+    "scope": "The six steps illustrate the workflow design. Source code and a live demo are unavailable."
   }
 ];
 export type Project = (typeof projects)[number];

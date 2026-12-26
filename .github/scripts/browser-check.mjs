@@ -29,8 +29,8 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
   assert.equal(/[\u0600-\u06ff]/.test(await page.locator('body').innerText()), false);
-  await page.getByRole('img', { name: 'Dareen Esleem, 3D design and AI engineer' }).evaluate(image => { if (!image.complete || !image.naturalWidth) throw Error('Portrait failed to load'); });
-  assert.equal(await page.locator('.project-card').count(), 3);
+  await page.getByRole('img', { name: 'Dareen Esleem, AI automation engineer' }).evaluate(image => { if (!image.complete || !image.naturalWidth) throw Error('Portrait failed to load'); });
+  assert.equal(await page.locator('.project-card').count(), 5);
   results.push('English-only page, including returning visitors; original portrait loads successfully');
 
   await page.getByRole('button', { name: 'Replay introduction' }).click();
@@ -48,14 +48,22 @@ try {
   results.push('Animated code introduction types the name and greeting; pause, resume and replay work');
 
   await page.locator('.project-filters').getByRole('button', { name: 'AI applications', exact: true }).click();
-  assert.equal(await page.locator('.project-card').count(), 1);
+  assert.equal(await page.locator('.project-card').count(), 3);
   await page.getByRole('button', { name: 'Explore project: Dentivo AI', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'visible' });
   assert.equal(await page.getByRole('dialog').getByRole('link').getAttribute('href'), 'https://github.com/engdareenbassamesleem/dentivo-ai');
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'All projects' }).click();
-  results.push('Project filtering, accessible dialogs and real repository links');
+  for (const [name, repo] of [['FlowMedic AI', 'flowmedic-ai'], ['RAGSource', 'ragsource'], ['SourceDesk', 'AI-Chatbot-WebApp']]) {
+    await page.getByRole('button', { name: 'Explore project: ' + name, exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor({ state: 'visible' });
+    assert.equal(await dialog.getByRole('link').getAttribute('href'), 'https://github.com/engdareenbassamesleem/' + repo);
+    await page.keyboard.press('Escape');
+    await page.locator('dialog').waitFor({ state: 'detached' });
+  }
+  results.push('Project filtering, accessible dialogs and all four public repository links');
   await page.getByRole('button', { name: 'Explore Workflow: Dareen AI Lead Engine', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'visible' });
   await page.getByRole('dialog').getByRole('heading', { name: 'Workflow Visualization', exact: true }).waitFor();
@@ -128,7 +136,7 @@ try {
   await fallback.goto('http://127.0.0.1:4173/Dareen-OS/', { waitUntil: 'networkidle' });
   await fallback.locator('.hero-studio').scrollIntoViewIfNeeded();
   await fallback.locator('.hero-studio .scene-fallback').waitFor({ state: 'visible' });
-  assert.equal(await fallback.locator('.project-card').count(), 3);
+  assert.equal(await fallback.locator('.project-card').count(), 5);
   results.push('The portrait, welcome and portfolio remain usable without WebGL');
   assert.deepEqual(errors, []);
   await writeFile(new URL('verification.json', output), JSON.stringify({ results, errors }, null, 2));
